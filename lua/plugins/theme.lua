@@ -10,9 +10,7 @@ require("catppuccin").setup({
 
 vim.api.nvim_create_autocmd("OptionSet", {
 	pattern = "background",
-	callback = function()
-		vim.cmd.colorscheme "catppuccin-nvim"
-	end,
+	command = "colorscheme catppuccin-nvim",
 })
 
 vim.cmd.colorscheme "catppuccin-nvim"

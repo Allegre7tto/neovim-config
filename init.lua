@@ -4,14 +4,10 @@ opt.signcolumn = "number"
 opt.termguicolors = true
 opt.pumborder = "single"
 opt.fillchars = { eob = " " }
+opt.guicursor:append("a:Cursor/lCursor")
 
 opt.tabstop         = 4
 opt.shiftwidth      = 4
-
-opt.guicursor       = {
-	"i:ver25",
-	"a:blinkwait700-blinkoff400-blinkon250-Cursor/lCursor",
-}
 
 vim.pack.add({
 	{ src = "https://github.com/catppuccin/nvim", name = "catppuccin" },
