@@ -2,6 +2,7 @@ local opt = vim.opt
 opt.number = true
 opt.signcolumn = "number"
 opt.termguicolors = true
+opt.pumborder = "single"
 opt.fillchars = { eob = " " }
 
 opt.tabstop         = 4

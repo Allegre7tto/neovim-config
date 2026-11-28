@@ -29,6 +29,11 @@ require("noice").setup({
 				style = "rounded",
 			},
 		},
+		mini = {
+			border = {
+				style = "double",
+			},
+		},
 	},
 	presets = {
 		command_palette = true,
