@@ -13,26 +13,11 @@ opt.guicursor       = {
 	"a:blinkwait700-blinkoff400-blinkon250-Cursor/lCursor",
 }
 
-vim.api.nvim_create_autocmd("PackChanged", {
-	callback = function(ev)
-		if ev.data.spec.name == "blink.cmp" and (ev.data.kind == "install" or ev.data.kind == "update") then
-			vim.defer_fn(function()
-				local ok, err = pcall(function()
-					require("blink.cmp").build():pwait()
-				end)
-				if not ok then
-					vim.notify("blink.cmp native build failed: " .. tostring(err), vim.log.levels.ERROR)
-				end
-			end, 3000)
-		end
-	end,
-})
-
 vim.pack.add({
 	{ src = "https://github.com/catppuccin/nvim", name = "catppuccin" },
 	{ src = "https://github.com/neovim/nvim-lspconfig" },
-	{ src = "https://github.com/saghen/blink.cmp" },
 	{ src = "https://github.com/saghen/blink.lib" },
+	{ src = "https://github.com/saghen/blink.cmp" },
 	{ src = "https://github.com/rafamadriz/friendly-snippets" },
 	{ src = "https://github.com/stevearc/conform.nvim" },
 	{ src = "https://github.com/nvim-lualine/lualine.nvim" },
@@ -43,6 +28,8 @@ vim.pack.add({
 	{ src = "https://github.com/folke/snacks.nvim" },
 	{ src = "https://github.com/folke/which-key.nvim" },
 }, { confirm = false })
+
+require("blink.cmp").build():pwait()
 
 require("key-maps")
 require("plugins.theme")
